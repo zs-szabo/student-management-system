@@ -1,1 +1,1 @@
-# Hallgatoi_Nyilvantarto_Rendszer
+# student-management-system
