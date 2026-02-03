@@ -32,4 +32,4 @@ A simple C# console application for managing students with file-based persistenc
 
 ## Author
 
-Zsombor Szabo
+Zsombor Atos Szabo
