@@ -3,10 +3,12 @@ using System.Text;
 using System.Collections.Generic;
 using System.IO;
 using System.Globalization;
+using System.Linq;
 
 
 
-namespace Hallgatoi_Nyilvantarto_Rendszer
+
+namespace student_management_system
 {
     public class StudentManager
     {
@@ -24,6 +26,15 @@ namespace Hallgatoi_Nyilvantarto_Rendszer
                 Console.WriteLine(s);
             }
         }
+
+        public double GetAverageAge()
+        {
+            if (students.Count == 0)
+                return 0;
+
+            return students.Average(s => s.Age);
+        }
+
 
         public void SaveToFile(string path)
         {
@@ -61,16 +72,18 @@ namespace Hallgatoi_Nyilvantarto_Rendszer
 
                         string[] parts = line.Split(';');
 
-                        if (parts.Length != 3)
+                        if (parts.Length != 4)
                             continue;
 
-                        if (double.TryParse(parts[2], NumberStyles.Any, CultureInfo.CurrentCulture, out double avg))
+                        if (double.TryParse(parts[2], NumberStyles.Any, CultureInfo.CurrentCulture, out double avg)
+                            && double.TryParse(parts[1], out double age))
                         {
                             Student student = new Student
                             {
                                 Name = parts[0],
-                                NeptunCode = parts[1],
-                                Average = avg
+                                NeptunCode = parts[3],
+                                Average = avg,
+                                Age = age
                             };
 
                             students.Add(student);

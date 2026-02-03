@@ -2,14 +2,25 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Hallgatoi_Nyilvantarto_Rendszer
+namespace student_management_system
 {
     public class Student
     {
         public string name;
         public string neptunCode;
         public double average;
+        public double age;
 
+        public double Age
+        {
+            get { return age; }
+            set 
+            {
+                if (value > 120 || value < 18)
+                    throw new ArgumentException("Age cant be under 18 or over 120");
+                age = value;
+            }
+        }
         public string Name
         {
             get {  return name; }
@@ -48,7 +59,7 @@ namespace Hallgatoi_Nyilvantarto_Rendszer
 
         public override string ToString()
         {
-            return $"{Name};{NeptunCode};{Average}";
+            return $"{Name};{Age};{Average};{NeptunCode}";
         }
     }
 }
